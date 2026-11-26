@@ -16,5 +16,43 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+/*
+|--------------------------------------------------------------------------
+| ZONES PAR RÔLE
+| Chaque membre ajoute ses routes dans la zone qui correspond.
+|--------------------------------------------------------------------------
+*/
+
+// ===== ZONE EMPLOYÉ / CLIENT (Personne 2) =====
+Route::middleware(['auth', 'role:employe'])
+    ->prefix('employe')
+    ->name('employe.')
+    ->group(function () {
+        // Route de test (à supprimer plus tard)
+        Route::get('/test', fn () => 'Bienvenue dans la zone EMPLOYÉ')->name('test');
+
+        // Personne 2 : ajouter ici les routes des réclamations (dépôt, liste, détail...)
+    });
+
+// ===== ZONE AGENT (Personne 3) =====
+Route::middleware(['auth', 'role:agent'])
+    ->prefix('agent')
+    ->name('agent.')
+    ->group(function () {
+        Route::get('/test', fn () => 'Bienvenue dans la zone AGENT')->name('test');
+
+        // Personne 3 : ajouter ici les routes du traitement des réclamations
+    });
+
+// ===== ZONE ADMINISTRATEUR (Personnes 4 et 5) =====
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/test', fn () => 'Bienvenue dans la zone ADMIN')->name('test');
+
+        // Personne 4 : gestion des utilisateurs, des services, supervision
+        // Personne 5 : statistiques
+    });
 
 require __DIR__.'/auth.php';
