@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'prenom', 'email', 'password', 'role', 'service_id'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -28,5 +28,54 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // ---------- RELATIONS ----------
+
+    // Le service de l'agent
+    public function service()
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    // Les réclamations créées par l'employé
+    public function reclamations()
+    {
+        return $this->hasMany(Reclamation::class, 'user_id');
+    }
+
+    // Les réclamations traitées par l'agent
+    public function reclamationsTraitees()
+    {
+        return $this->hasMany(Reclamation::class, 'agent_id');
+    }
+
+    // Les commentaires écrits par l'utilisateur
+    public function commentaires()
+    {
+        return $this->hasMany(Commentaire::class, 'user_id');
+    }
+
+    // Notifications de l'application (nom différent de "notifications", déjà utilisé par Laravel)
+    public function mesNotifications()
+    {
+        return $this->hasMany(Notification::class, 'user_id');
+    }
+
+    // ---------- RÔLES ----------
+
+    public function estAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    public function estAgent()
+    {
+        return $this->role === 'agent';
+    }
+
+    public function estEmploye()
+    {
+        return $this->role === 'employe';
     }
 }
