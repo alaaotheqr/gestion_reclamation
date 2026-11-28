@@ -24,16 +24,24 @@ Route::middleware('auth')->group(function () {
 */
 
 // ===== ZONE EMPLOYÉ / CLIENT (Personne 2) =====
-Route::middleware(['auth', 'role:employe'])
+
+// ===== ZONE EMPLOYÉ / CLIENT (Personne 2) =====
+
+Route::middleware(['auth', 'role:employe,client'])
     ->prefix('employe')
     ->name('employe.')
     ->group(function () {
-        // Route de test (à supprimer plus tard)
-        Route::get('/test', fn () => 'Bienvenue dans la zone EMPLOYÉ')->name('test');
 
-        // Personne 2 : ajouter ici les routes des réclamations (dépôt, liste, détail...)
+        // Route de test
+        Route::get('/test', fn () => 'Bienvenue dans la zone Employé / Client')
+            ->name('test');
+
+        // Page Mes réclamations
+        Route::view('/reclamations', 'reclamations.index')
+            ->name('reclamations.index');
+
     });
-
+    
 // ===== ZONE AGENT (Personne 3) =====
 Route::middleware(['auth', 'role:agent'])
     ->prefix('agent')
