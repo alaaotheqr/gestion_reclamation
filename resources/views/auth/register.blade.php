@@ -2,11 +2,30 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
-        <!-- Name -->
+                <!-- Nom -->
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-input-label for="name" value="Nom" />
+            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="family-name" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
+        </div>
+
+        <!-- Prénom -->
+        <div class="mt-4">
+            <x-input-label for="prenom" value="Prénom" />
+            <x-text-input id="prenom" class="block mt-1 w-full" type="text" name="prenom" :value="old('prenom')" required autocomplete="given-name" />
+            <x-input-error :messages="$errors->get('prenom')" class="mt-2" />
+        </div>
+
+                <!-- Type de compte -->
+        <div class="mt-4">
+            <x-input-label for="role" value="Je suis" />
+            <select id="role" name="role" required
+                    class="block mt-1 w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="">-- Choisir --</option>
+                <option value="client" @selected(old('role') === 'client')>Client</option>
+                <option value="employe" @selected(old('role') === 'employe')>Employé de l'entreprise</option>
+            </select>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
         </div>
 
         <!-- Email Address -->

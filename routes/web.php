@@ -24,24 +24,27 @@ Route::middleware('auth')->group(function () {
 */
 
 // ===== ZONE EMPLOYÉ / CLIENT (Personne 2) =====
+// Les deux ont les MÊMES pages et les MÊMES droits.
+// Personne 2 : écrire les routes UNE SEULE FOIS ici, elles marchent pour les deux zones.
+$routesDemandeur = function () {
+    // Route de test (à supprimer plus tard)
+    Route::get('/test', fn () => 'Bienvenue dans votre espace ' . strtoupper(auth()->user()->role))->name('test');
 
-// ===== ZONE EMPLOYÉ / CLIENT (Personne 2) =====
+    // Personne 2 : ajouter ici les routes des réclamations (dépôt, liste, détail...)
+};
 
-Route::middleware(['auth', 'role:employe,client'])
+// Zone employé : 127.0.0.1:8000/employe/...
+Route::middleware(['auth', 'role:employe'])
     ->prefix('employe')
     ->name('employe.')
-    ->group(function () {
+    ->group($routesDemandeur);
 
-        // Route de test
-        Route::get('/test', fn () => 'Bienvenue dans la zone Employé / Client')
-            ->name('test');
+// Zone client : 127.0.0.1:8000/client/...
+Route::middleware(['auth', 'role:client'])
+    ->prefix('client')
+    ->name('client.')
+    ->group($routesDemandeur);
 
-        // Page Mes réclamations
-        Route::view('/reclamations', 'reclamations.index')
-            ->name('reclamations.index');
-
-    });
-    
 // ===== ZONE AGENT (Personne 3) =====
 Route::middleware(['auth', 'role:agent'])
     ->prefix('agent')
