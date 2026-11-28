@@ -78,4 +78,13 @@ class User extends Authenticatable
     {
         return $this->role === 'employe';
     }
+    public function estClient()
+    {
+        return $this->role === 'client';
+    }
+
+    public function peutDeposerReclamation()
+    {
+        return $this->estEmploye() || $this->estClient();
+    }
 }
