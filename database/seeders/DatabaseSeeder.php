@@ -45,6 +45,13 @@ class DatabaseSeeder extends Seeder
             $nouvelUser('Amrani', 'Sara', 'sara@test.com', 'employe'),
             $nouvelUser('Chraibi', 'Youssef', 'youssef@test.com', 'employe'),
         ];
+        $clients = [
+            $nouvelUser('Berrada', 'Lina', 'lina@test.com', 'client'),
+            $nouvelUser('Ouazzani', 'Hamza', 'hamza@test.com', 'client'),
+        ];
+
+// Les personnes qui peuvent déposer une réclamation : employés + clients
+$demandeurs = array_merge($employes, $clients);
 
         // ---------- RÉCLAMATIONS ----------
         // [titre, description, catégorie, service]
@@ -64,7 +71,7 @@ class DatabaseSeeder extends Seeder
         foreach ($exemples as [$titre, $description, $categorie, $service]) {
             $statut   = collect(['nouvelle', 'en_cours', 'resolue', 'rejetee'])->random(); // au hasard
             $priorite = collect(['basse', 'moyenne', 'haute'])->random();                  // au hasard
-            $employe  = collect($employes)->random();                                       // au hasard
+            $employe  = collect($demandeurs)->random();                                       // au hasard
             $agent    = $statut === 'nouvelle' ? null : $agents[$service];                  // pas d'agent si nouvelle
             $date     = now()->subDays(rand(1, 30));                                        // date dans le dernier mois
 

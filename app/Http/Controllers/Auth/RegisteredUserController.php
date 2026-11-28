@@ -28,18 +28,28 @@ class RegisteredUserController extends Controller
      *
      * @throws ValidationException
      */
-    public function store(Request $request): RedirectResponse
+            public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'prenom' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            // Seuls "client" et "employe" sont acceptés (impossible de s'inscrire comme agent ou admin)
+            'role' => ['required', 'in:client,employe'],
+        ], [
+            'name.required' => 'Veuillez saisir votre nom.',
+            'prenom.required' => 'Veuillez saisir votre prénom.',
+            'role.required' => 'Veuillez choisir votre type de compte.',
+            'role.in' => 'Type de compte invalide.',
         ]);
 
         $user = User::create([
             'name' => $request->name,
+            'prenom' => $request->prenom,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => $request->role,
         ]);
 
         event(new Registered($user));
@@ -48,4 +58,5 @@ class RegisteredUserController extends Controller
 
         return redirect(route('dashboard', absolute: false));
     }
+   
 }
