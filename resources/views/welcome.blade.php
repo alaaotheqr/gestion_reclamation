@@ -10,7 +10,7 @@
 
     <!-- Barre du haut -->
     <header class="navbar">
-        <div class="logo">📋 GestRéclam</div>
+        <div class="logo">RéclaHub</div>
         <nav>
             @auth
                 <a href="{{ route('dashboard') }}" class="btn btn-plein">Mon espace</a>
@@ -23,7 +23,7 @@
 
     <!-- Partie principale -->
     <section class="hero">
-        <h1>Gérez vos réclamations simplement</h1>
+        <h1>Bienvenue sur <span>RéclaHub</span></h1>
         <p>Déposez une réclamation, suivez son traitement et recevez une réponse rapidement, depuis une seule plateforme.</p>
         @guest
             <a href="{{ route('register') }}" class="btn btn-plein btn-grand">Commencer</a>
@@ -51,7 +51,7 @@
 
     <!-- Pied de page -->
     <footer>
-        <p>© {{ date('Y') }} GestRéclam – Projet de développement web</p>
+            © {{ date('Y') }} RéclaHub — Gestion des réclamations
     </footer>
 
 </body>

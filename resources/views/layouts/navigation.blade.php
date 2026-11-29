@@ -15,7 +15,7 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    @if(Auth::user()->peutDeposerReclamation())
+                    @if(Auth::user()->estDemandeur()) 
 
                     <x-nav-link :href="route('employe.reclamations.index')" :active="request()->routeIs('employe.reclamations.*')">
                              Mes réclamations
@@ -77,7 +77,7 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            @if(Auth::user()->peutDeposerReclamation())
+            @if(Auth::user()->estDemandeur())
 
             <x-responsive-nav-link :href="route('employe.reclamations.index')" :active="request()->routeIs('employe.reclamations.*')">
                 Mes réclamations
@@ -97,12 +97,7 @@
                 <x-responsive-nav-link :href="route('profile.edit')">
                     {{ __('Profile') }}
                 </x-responsive-nav-link>
-                <!--je viens de l ajouter-->
-                <x-responsive-nav-link :href="route('reclamations.index')" :active="request()->routeIs('reclamations.*')">
-                        Mes réclamations
-
-                </x-responsive-nav-link>
-
+               
                 <!-- Authentication -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

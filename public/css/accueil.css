@@ -1,3 +1,36 @@
+/* ==================================================
+   RéclaHub - Page d'accueil
+   Charte graphique : vert pétrole, encre et ambre
+   ================================================== */
+
+/* ---------- Variables graphiques ---------- */
+
+:root {
+    --brand: #0b6e6e;
+    --brand-dark: #084f52;
+    --brand-soft: #e1f1f0;
+
+    --accent: #f2a541;
+    --ink: #0f2a2e;
+
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --line: #e4ded1;
+    --line-strong: #cfc7b6;
+
+    --text: #1d2b2e;
+    --muted: #65767a;
+
+    --radius: 12px;
+
+    --shadow:
+        0 1px 2px rgba(15, 42, 46, 0.06), 0 6px 18px rgba(15, 42, 46, 0.06);
+
+    --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Réinitialisation ---------- */
+
 * {
     margin: 0;
     padding: 0;
@@ -5,136 +38,372 @@
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background-color: #f4f6fb;
-    color: #1f2937;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+::selection {
+    background-color: var(--accent);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* ---------- Barre du haut ---------- */
+
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 8%;
-    background-color: white;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: 14px 8%;
+    min-height: 70px;
+
+    background-color: var(--ink);
+    border-bottom: 3px solid var(--accent);
+    box-shadow: var(--shadow);
 }
 
+/* ---------- Logo RéclaHub ---------- */
+
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
     font-size: 22px;
-    font-weight: bold;
-    color: #2563eb;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+
+    color: var(--surface);
+    text-decoration: none;
+}
+
+/* Icône R du logo */
+
+.logo::before {
+    content: "R";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 9px;
+    background-color: var(--accent);
+    color: var(--ink);
+
+    font-size: 23px;
+    font-weight: 800;
 }
 
 .navbar nav {
     display: flex;
+    align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
 }
 
 /* ---------- Boutons ---------- */
+
 .btn {
+    display: inline-block;
+
     padding: 10px 20px;
-    border-radius: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+
     text-decoration: none;
+    text-align: center;
     font-weight: 600;
-    transition: 0.2s;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* Bouton principal */
+
 .btn-plein {
-    background-color: #2563eb;
-    color: white;
+    background-color: var(--brand);
+    color: var(--surface);
 }
 
 .btn-plein:hover {
-    background-color: #1d4ed8;
+    background-color: var(--brand-dark);
+    color: var(--surface);
 }
 
+/* Bouton secondaire */
+
 .btn-vide {
-    border: 2px solid #2563eb;
-    color: #2563eb;
+    background-color: transparent;
+    border: 1px solid var(--brand);
+    color: var(--brand);
 }
 
 .btn-vide:hover {
-    background-color: #eff6ff;
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
 }
+
+/* Bouton secondaire dans la navigation */
+
+.navbar .btn-vide {
+    border-color: #bcd3d2;
+    color: #ffffff;
+}
+
+.navbar .btn-vide:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* Grand bouton de la page d'accueil */
 
 .btn-grand {
     display: inline-block;
-    margin-top: 25px;
+    margin-top: 28px;
     padding: 14px 32px;
-    font-size: 18px;
+    font-size: 17px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
 }
 
 /* ---------- Partie principale ---------- */
+
 .hero {
     text-align: center;
     padding: 80px 8% 50px;
 }
 
 .hero h1 {
-    font-size: 40px;
-    margin-bottom: 15px;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+
+    color: var(--ink);
+    letter-spacing: -1px;
+
+    margin-bottom: 18px;
+}
+
+/* Mise en évidence du nom de l'application */
+
+.hero h1 span {
+    color: var(--brand);
 }
 
 .hero p {
     font-size: 18px;
-    color: #6b7280;
-    max-width: 600px;
+    line-height: 1.7;
+
+    color: var(--muted);
+
+    max-width: 650px;
     margin: 0 auto;
 }
 
 /* ---------- Cartes ---------- */
+
 .cartes {
     display: flex;
     justify-content: center;
-    gap: 25px;
-    padding: 20px 8% 60px;
+    align-items: stretch;
     flex-wrap: wrap;
+
+    gap: 24px;
+    padding: 20px 8% 65px;
 }
 
 .carte {
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    width: 280px;
+    background-color: var(--surface);
+
+    padding: 30px 24px;
+    width: 300px;
+    max-width: 100%;
+
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brand);
+    border-radius: 14px;
+
     text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
+.carte:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 24px rgba(15, 42, 46, 0.12);
+}
+
+/* ---------- Icônes des cartes ---------- */
+
 .icone {
-    font-size: 40px;
-    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 18px;
+
+    background-color: var(--brand-soft);
+    color: var(--brand);
+
+    border-radius: 14px;
+    font-size: 32px;
+}
+
+.icone svg {
+    width: 32px;
+    height: 32px;
+    stroke: currentColor;
 }
 
 .carte h3 {
-    margin-bottom: 10px;
-    color: #2563eb;
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+    color: var(--brand);
 }
 
 .carte p {
-    color: #6b7280;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 /* ---------- Pied de page ---------- */
+
 footer {
     margin-top: auto;
+
     text-align: center;
-    padding: 20px;
-    background-color: white;
-    color: #9ca3af;
+    padding: 22px 15px;
+
+    background-color: var(--bg);
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
     font-size: 14px;
 }
 
-/* ---------- Téléphone ---------- */
+footer a {
+    color: var(--brand);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Adaptation tablette ---------- */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .hero {
+        padding: 60px 5% 40px;
+    }
+
+    .cartes {
+        gap: 18px;
+        padding: 20px 5% 45px;
+    }
+
+    .carte {
+        width: 280px;
+    }
+}
+
+/* ---------- Adaptation téléphone ---------- */
+
 @media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .navbar nav {
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 45px 20px 30px;
+    }
+
     .hero h1 {
         font-size: 28px;
     }
-    .navbar {
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .btn-grand {
+        font-size: 15px;
+        padding: 12px 24px;
+    }
+
+    .cartes {
         flex-direction: column;
-        gap: 12px;
+        align-items: center;
+        padding: 15px 20px 40px;
+    }
+
+    .carte {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    footer {
+        font-size: 12px;
+    }
+}
+
+/* ---------- Accessibilité ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .carte {
+        transition: none;
+    }
+
+    .carte:hover,
+    .btn:active {
+        transform: none;
     }
 }
