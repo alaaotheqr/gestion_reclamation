@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ReclamationController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,8 +30,11 @@ Route::middleware('auth')->group(function () {
 $routesDemandeur = function () {
     // Route de test (à supprimer plus tard)
     Route::get('/test', fn () => 'Bienvenue dans votre espace ' . strtoupper(auth()->user()->role))->name('test');
-
     // Personne 2 : ajouter ici les routes des réclamations (dépôt, liste, détail...)
+    Route::resource('reclamations', ReclamationController::class );   // Gestion des réclamations
+    Route::post('reclamations/{reclamation}/commentaires', [ReclamationController::class, 'commenter'])->name('reclamations.commenter'); // Ajouter un commentaire
+    Route::get('reclamations/{reclamation}/pieces/{piece}', [ReclamationController::class, 'telecharger'])->whereNumber('piece')->name('reclamations.telecharger');  // Télécharger une pièce jointe
+
 };
 
 // Zone employé : 127.0.0.1:8000/employe/...
