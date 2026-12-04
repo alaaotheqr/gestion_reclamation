@@ -15,6 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
          $middleware->alias([
              'role' => \App\Http\Middleware\VerifierRole::class,
          ]);
+
+         // Déconnecte automatiquement les comptes désactivés
+         $middleware->web(append: [
+             \App\Http\Middleware\VerifierActif::class,
+         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
