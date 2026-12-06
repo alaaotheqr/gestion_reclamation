@@ -1,58 +1,60 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion des réclamations</title>
-    <link rel="stylesheet" href="{{ asset('css/accueil.css') }}">
-</head>
-<body>
+@extends('layouts.reclahub-guest')
+@section('title','Accueil')
+@section('full')
+@php
+    // Onglet ouvert : inscription si demandé (?tab=register) ou si le formulaire d'inscription vient d'échouer
+    $onglet = request('tab') === 'register' || old('prenom') !== null || $errors->hasAny(['name', 'prenom', 'role', 'password_confirmation'])
+        ? 'register' : 'login';
+@endphp
 
-    <!-- Barre du haut -->
-    <header class="navbar">
-        <div class="logo">RéclaHub</div>
-        <nav>
+<main class="lp-split">
+    <section class="lp-hero">
+        <h1>Déposez et suivez vos réclamations.</h1>
+        <p class="lp-lead">RéclaHub permet aux clients et aux employés de l'entreprise d'envoyer une réclamation, puis de suivre son traitement jusqu'à la réponse.</p>
+    </section>
+
+    <section class="lp-auth">
+        <div class="lp-auth-inner">
+            @if(session('status'))<div class="alert">{{ session('status') }}</div>@endif
             @auth
-                <a href="{{ route('dashboard') }}" class="btn btn-plein">Mon espace</a>
+                <h2>Vous êtes connecté</h2>
+                <p class="muted">Retrouvez vos réclamations dans votre espace.</p>
+                <a class="btn" href="{{ route('dashboard') }}">Accéder à mon espace</a>
             @else
-                <a href="{{ route('login') }}" class="btn btn-vide">Se connecter</a>
-                <a href="{{ route('register') }}" class="btn btn-plein">S'inscrire</a>
+                <div class="lp-tabs" role="tablist">
+                    <a href="{{ url('/') }}?tab=login" role="tab" data-tab="login" aria-selected="{{ $onglet === 'login' ? 'true' : 'false' }}">Se connecter</a>
+                    <a href="{{ url('/') }}?tab=register" role="tab" data-tab="register" aria-selected="{{ $onglet === 'register' ? 'true' : 'false' }}">S'inscrire</a>
+                </div>
+                <div data-panel="login" @if($onglet !== 'login') hidden @endif>
+                    <h2>Connexion</h2>
+                    <p class="muted">Connectez-vous pour accéder à vos réclamations.</p>
+                    @include('auth.partials.login-form', ['showErrors' => $onglet === 'login'])
+                </div>
+                <div data-panel="register" @if($onglet !== 'register') hidden @endif>
+                    <h2>Créer un compte</h2>
+                    <p class="muted">Quelques informations suffisent pour commencer.</p>
+                    @include('auth.partials.register-form', ['showErrors' => $onglet === 'register'])
+                </div>
             @endauth
-        </nav>
-    </header>
-
-    <!-- Partie principale -->
-    <section class="hero">
-        <h1>Bienvenue sur <span>RéclaHub</span></h1>
-        <p>Déposez une réclamation, suivez son traitement et recevez une réponse rapidement, depuis une seule plateforme.</p>
-        @guest
-            <a href="{{ route('register') }}" class="btn btn-plein btn-grand">Commencer</a>
-        @endguest
-    </section>
-
-    <!-- Les 3 fonctionnalités -->
-    <section class="cartes">
-        <div class="carte">
-            <div class="icone">📝</div>
-            <h3>Déposer</h3>
-            <p>Créez une réclamation en quelques clics et ajoutez une pièce jointe si besoin.</p>
-        </div>
-        <div class="carte">
-            <div class="icone">🔍</div>
-            <h3>Suivre</h3>
-            <p>Consultez à tout moment l'état de votre demande et son historique.</p>
-        </div>
-        <div class="carte">
-            <div class="icone">🔔</div>
-            <h3>Être notifié</h3>
-            <p>Recevez une notification dès que votre réclamation avance.</p>
         </div>
     </section>
+</main>
 
-    <!-- Pied de page -->
-    <footer>
-            © {{ date('Y') }} RéclaHub — Gestion des réclamations
-    </footer>
-
-</body>
-</html>
+@guest
+<script>
+    // Bascule entre les onglets sans recharger la page
+    document.querySelectorAll('.lp-tabs [data-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelectorAll('.lp-tabs [data-tab]').forEach(function (t) {
+                t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+                p.hidden = p.dataset.panel !== tab.dataset.tab;
+            });
+            history.replaceState(null, '', tab.href);
+        });
+    });
+</script>
+@endguest
+@endsection

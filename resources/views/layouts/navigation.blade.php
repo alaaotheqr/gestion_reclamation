@@ -17,7 +17,7 @@
                     </x-nav-link>
                     @if(Auth::user()->estDemandeur()) 
 
-                    <x-nav-link :href="route('employe.reclamations.index')" :active="request()->routeIs('employe.reclamations.*')">
+                    <x-nav-link :href="route(auth()->user()->role.'.reclamations.index')" :active="request()->routeIs('*.reclamations.*')">
                              Mes réclamations
                     </x-nav-link>
 
@@ -79,7 +79,7 @@
             </x-responsive-nav-link>
             @if(Auth::user()->estDemandeur())
 
-            <x-responsive-nav-link :href="route('employe.reclamations.index')" :active="request()->routeIs('employe.reclamations.*')">
+            <x-responsive-nav-link :href="route(auth()->user()->role.'.reclamations.index')" :active="request()->routeIs('*.reclamations.*')">
                 Mes réclamations
             </x-responsive-nav-link>
 

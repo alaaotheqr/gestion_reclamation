@@ -72,7 +72,7 @@ class ReclamationController extends Controller
             });
         } catch (\Throwable $e) { if ($path) Storage::disk('local')->delete($path); throw $e; }
     }
-    public function store(Request $request) { $this->saveData($request); return redirect()->route('employe.reclamations.index')->with('success','Réclamation soumise.'); }
+    public function store(Request $request) { $this->saveData($request); return redirect()->route(auth()->user()->role.'.reclamations.index')->with('success','Réclamation soumise.'); }
     public function show(Reclamation $reclamation)
     {
         $this->owner($reclamation);
@@ -80,7 +80,7 @@ class ReclamationController extends Controller
         return view('reclamations.show', ['reclamation'=>$reclamation,'categorie'=>DB::table('categories')->find($reclamation->categorie_id),'pieces'=>DB::table('pieces_jointes')->where('reclamation_id',$id)->get(),'historiques'=>DB::table('historiques')->where('reclamation_id',$id)->orderBy('created_at')->get(),'commentaires'=>DB::table('commentaires')->join('users','users.id','=','commentaires.user_id')->where('reclamation_id',$id)->select('commentaires.*','users.name','users.prenom')->orderBy('commentaires.created_at')->get()]);
     }
     public function edit(Reclamation $reclamation) { $this->editable($reclamation); return view('reclamations.edit',['reclamation'=>$reclamation,'categories'=>$this->categories()]); }
-    public function update(Request $request, Reclamation $reclamation) { $this->editable($reclamation); $this->saveData($request,$reclamation); return redirect()->route('employe.reclamations.show',$reclamation)->with('success','Réclamation modifiée.'); }
+    public function update(Request $request, Reclamation $reclamation) { $this->editable($reclamation); $this->saveData($request,$reclamation); return redirect()->route(auth()->user()->role.'.reclamations.show',$reclamation)->with('success','Réclamation modifiée.'); }
     public function destroy(Reclamation $reclamation)
     {
         $paths=DB::transaction(function () use ($reclamation) {
@@ -90,7 +90,7 @@ class ReclamationController extends Controller
             $r->delete(); return $paths;
         });
         foreach ($paths as $path) if (str_starts_with($path,'reclamations/') && !str_contains($path,'..')) Storage::disk('local')->delete($path);
-        return redirect()->route('employe.reclamations.index')->with('success','Réclamation supprimée.');
+        return redirect()->route(auth()->user()->role.'.reclamations.index')->with('success','Réclamation supprimée.');
     }
     public function commenter(Request $request, Reclamation $reclamation)
     {

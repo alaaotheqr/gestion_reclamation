@@ -29,6 +29,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
+                'prenom' => 'Jean',
                 'email' => 'test@example.com',
             ]);
 
@@ -38,6 +39,7 @@ class ProfileTest extends TestCase
 
         $user->refresh();
 
+        $this->assertSame('Jean', $user->prenom);
         $this->assertSame('Test User', $user->name);
         $this->assertSame('test@example.com', $user->email);
         $this->assertNull($user->email_verified_at);
@@ -51,6 +53,7 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
+                'prenom' => 'Jean',
                 'email' => $user->email,
             ]);
 

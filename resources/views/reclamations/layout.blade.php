@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title','Mes réclamations') — RéclaHub</title><link rel="stylesheet" href="{{ asset('css/reclamations.css') }}"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title','Mes réclamations') — RéclaHub</title><link rel="stylesheet" href="{{ asset('css/style.css') }}"></head>
 <body>
+@php($user = auth()->user())
 <nav class="nav">
-<a class="brand" href="{{ route('employe.reclamations.index') }}">RéclaHub</a>
-<a href="{{ route('dashboard') }}">Accueil</a>
-<a class="active" href="{{ route('employe.reclamations.index') }}">Mes réclamations</a>
+<a class="brand" href="{{ route('dashboard') }}">RéclaHub</a>
+<a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Accueil</a>
+@if($user->estDemandeur())<a class="{{ request()->routeIs('*.reclamations.*') ? 'active' : '' }}" href="{{ route($user->role.'.reclamations.index') }}">Mes réclamations</a>@endif
 <span class="sp"></span>
-@if(Route::has('profile.edit'))<a href="{{ route('profile.edit') }}">{{ auth()->user()->prenom }} {{ auth()->user()->name }} <span class="role">{{ auth()->user()->role }}</span></a>@else<span style="color:white">{{ auth()->user()->name }}</span>@endif
+@if(Route::has('profile.edit'))<a class="{{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">{{ $user->prenom }} {{ $user->name }} <span class="role">{{ $user->role }}</span></a>@else<span style="color:white">{{ $user->name }}</span>@endif
 <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit">Déconnexion</button></form>
 </nav>
 <main class="container">

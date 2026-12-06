@@ -1,5 +1,5 @@
 /* =====================================================================
-   RéclaHub - feuille de style unique de l'application
+   RéclaHub - feuille de style unique de l'application (public/css/style.css)
    Elle s'applique a TOUTES les pages (inclus via includes/header.php).
    Pour changer l'identite visuelle, modifiez uniquement le bloc :root.
    ===================================================================== */
@@ -125,18 +125,6 @@ p {
     margin-right: 14px;
     padding-left: 0;
     background: none;
-}
-.nav .brand::before {
-    content: "R";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: var(--accent);
-    color: var(--ink);
-    font-weight: 800;
 }
 .nav .sp {
     flex: 1;
@@ -652,4 +640,111 @@ td .row select {
     .nav .sp {
         display: none;
     }
+}
+
+/* ---------- Page d'accueil (écran partagé) ---------- */
+.lp-split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.lp-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px clamp(28px, 7vw, 120px);
+}
+.lp-hero h1 {
+    max-width: 13ch;
+    margin: 0 0 22px;
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+.lp-lead {
+    max-width: 40ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.08rem, 1.4vw, 1.3rem);
+    line-height: 1.55;
+}
+.lp-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px clamp(24px, 5vw, 80px);
+    background: var(--surface);
+    border-left: 1px solid var(--line);
+}
+.lp-auth-inner {
+    width: 100%;
+    max-width: 420px;
+}
+.lp-auth h2 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+}
+.lp-auth h2 + .muted {
+    margin-bottom: 24px;
+}
+.lp-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 32px;
+    background: #f1ede4;
+    border-radius: 10px;
+}
+.lp-tabs a {
+    flex: 1;
+    padding: 9px 10px;
+    border-radius: 7px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.lp-tabs a:hover {
+    color: var(--ink);
+    text-decoration: none;
+}
+.lp-tabs a[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(15, 42, 46, 0.12);
+}
+.lp-auth .form {
+    max-width: none;
+}
+.lp-auth .form .row label {
+    min-width: 0;
+}
+.lp-auth .form .btn {
+    width: 100%;
+    padding: 12px 20px;
+}
+.lp-auth .form .actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+}
+@media (max-width: 860px) {
+    .lp-split {
+        grid-template-columns: 1fr;
+    }
+    .lp-hero {
+        padding: 40px 24px 32px;
+    }
+    .lp-auth {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 32px 24px 48px;
+    }
+}
+
+/* ---------- Connexion et inscription ---------- */
+.auth-switch {
+    margin: 18px 0 0;
+    text-align: center;
 }
