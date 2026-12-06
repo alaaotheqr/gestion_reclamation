@@ -20,7 +20,12 @@ class NotificationController extends Controller
 
         $role = Auth::user()->role;
 
-        return view('employe.notifications.index', compact(
+        // L'agent a sa propre page, les autres utilisent celle de l'employé
+        $vue = $role === 'agent'
+            ? 'agent.notifications.index'
+            : 'employe.notifications.index';
+
+        return view($vue, compact(
             'notifications',
             'nombreNonLues',
             'role'

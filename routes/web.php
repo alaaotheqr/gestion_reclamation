@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\ProfileController;
@@ -11,6 +10,10 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
+        // L'agent est envoyé directement vers sa page de réclamations
+    if (auth()->user()->role === 'agent') {
+        return redirect()->route('agent.reclamations.index');
+    }
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -83,6 +86,16 @@ Route::middleware(['auth', 'role:agent'])
 
         Route::post('/reclamations/{reclamation}/commentaires', [AgentReclamationController::class, 'storeCommentaire'])
             ->name('reclamations.storeCommentaire');
+
+        // Notifications de l'agent
+        Route::get('/notifications', [NotificationController::class, 'index'])
+            ->name('notifications.index');
+
+        Route::patch('/notifications/tout-lire', [NotificationController::class, 'markAllAsRead'])
+            ->name('notifications.readAll');
+
+        Route::patch('/notifications/{id}/lue', [NotificationController::class, 'markAsRead'])
+            ->name('notifications.read');
     });
 
 // Espace administrateur
