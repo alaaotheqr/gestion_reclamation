@@ -13,5 +13,12 @@
     @if($user->estDemandeur())
         <div class="actions"><a class="btn grey" href="{{ route($user->role.'.reclamations.index') }}">Voir mes réclamations</a></div>
     @endif
+    @if($user->estAdmin())
+        <div class="actions">
+            <a class="btn" href="{{ route('admin.reclamations.index') }}">Superviser les réclamations</a>
+            <a class="btn grey" href="{{ route('admin.utilisateurs.index') }}">Gérer les utilisateurs</a>
+            <a class="btn grey" href="{{ route('admin.services.index') }}">Gérer les services</a>
+        </div>
+    @endif
 </div>
 @endsection
