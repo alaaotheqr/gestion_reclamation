@@ -1,66 +1,59 @@
-<x-app-layout>
-    <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Gestion des utilisateurs
-            </h2>
-            <a href="{{ route('admin.utilisateurs.create') }}"
-               class="inline-flex items-center px-4 py-2 bg-gray-800 rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
-                + Nouvel utilisateur
-            </a>
-        </div>
-    </x-slot>
+@extends('reclamations.layout')
+@section('title', 'Gestion des utilisateurs')
+@section('content')
+<div class="heading">
+    <h1>Gestion des utilisateurs</h1>
+    <a class="btn" href="{{ route('admin.utilisateurs.create') }}">+ Nouvel utilisateur</a>
+</div>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <x-flash />
+<div class="tablewrap">
+    <table>
+        <thead>
+            <tr>
+                @foreach (['Nom', 'Email', 'Rôle', 'Service', 'Compte', 'Actions'] as $h)
+                    <th>{{ $h }}</th>
+                @endforeach
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($utilisateurs as $utilisateur)
+                <tr>
+                    <td><strong>{{ $utilisateur->nomComplet() }}</strong></td>
+                    <td>{{ $utilisateur->email }}</td>
+                    <td>{{ $utilisateur->libelleRole() }}</td>
+                    <td>{{ $utilisateur->service?->nom ?? '—' }}</td>
+                    <td>
+                        @if ($utilisateur->est_actif)
+                            <span class="b b-resolue">Actif</span>
+                        @else
+                            <span class="b b-rejetee">Désactivé</span>
+                        @endif
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a href="{{ route('admin.utilisateurs.edit', $utilisateur) }}">Modifier</a>
+                            @if ($utilisateur->id !== auth()->id())
+                                <form method="POST" action="{{ route('admin.utilisateurs.actif', $utilisateur) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button class="btn sm {{ $utilisateur->est_actif ? 'red' : '' }}">
+                                        {{ $utilisateur->est_actif ? 'Désactiver' : 'Réactiver' }}
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
 
-            <div class="bg-white overflow-x-auto shadow-sm sm:rounded-lg">
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
-                        <tr>
-                            <th class="px-4 py-3">Nom</th>
-                            <th class="px-4 py-3">Email</th>
-                            <th class="px-4 py-3">Rôle</th>
-                            <th class="px-4 py-3">Service</th>
-                            <th class="px-4 py-3">Compte</th>
-                            <th class="px-4 py-3"></th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        @foreach ($utilisateurs as $utilisateur)
-                            <tr>
-                                <td class="px-4 py-3 font-medium text-gray-900">{{ $utilisateur->nomComplet() }}</td>
-                                <td class="px-4 py-3">{{ $utilisateur->email }}</td>
-                                <td class="px-4 py-3">{{ $utilisateur->libelleRole() }}</td>
-                                <td class="px-4 py-3">{{ $utilisateur->service?->nom ?? '—' }}</td>
-                                <td class="px-4 py-3">
-                                    @if ($utilisateur->est_actif)
-                                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Actif</span>
-                                    @else
-                                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">Désactivé</span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-3 text-right whitespace-nowrap">
-                                    <a href="{{ route('admin.utilisateurs.edit', $utilisateur) }}" class="text-indigo-600 hover:underline">Modifier</a>
-
-                                    @if ($utilisateur->id !== auth()->id())
-                                        <form method="POST" action="{{ route('admin.utilisateurs.actif', $utilisateur) }}" class="inline ms-3">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button type="submit" class="{{ $utilisateur->est_actif ? 'text-red-600' : 'text-green-600' }} hover:underline">
-                                                {{ $utilisateur->est_actif ? 'Désactiver' : 'Réactiver' }}
-                                            </button>
-                                        </form>
-                                    @endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="mt-4">{{ $utilisateurs->links() }}</div>
-        </div>
+<div class="pagination">
+    <span class="muted">{{ $utilisateurs->total() }} utilisateur(s) — Page {{ $utilisateurs->currentPage() }} / {{ $utilisateurs->lastPage() }}</span>
+    <div class="actions">
+        @if (! $utilisateurs->onFirstPage())<a class="btn grey sm" href="{{ $utilisateurs->previousPageUrl() }}">Précédent</a>@endif
+        @if ($utilisateurs->hasMorePages())<a class="btn grey sm" href="{{ $utilisateurs->nextPageUrl() }}">Suivant</a>@endif
     </div>
-</x-app-layout>
+</div>
+@endsection

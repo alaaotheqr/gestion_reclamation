@@ -26,6 +26,8 @@
 </nav>
 <main class="container">
 @if(session('success'))<div class="alert">{{ session('success') }}</div>@endif
+@if(session('succes'))<div class="alert">{{ session('succes') }}</div>@endif
+@if(session('erreur'))<div class="alert err">{{ session('erreur') }}</div>@endif
 @if($errors->any())<div class="alert err">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
 @yield('content')
 </main><footer class="foot">RéclaHub — Gestion des réclamations</footer>
