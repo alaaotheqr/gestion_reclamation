@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'prenom', 'email', 'password', 'role', 'service_id'])]
+#[Fillable(['name', 'prenom', 'email', 'password', 'role', 'service_id', 'est_actif'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -27,6 +27,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'est_actif' => 'boolean',
         ];
     }
 
@@ -87,5 +88,25 @@ class User extends Authenticatable
     public function estDemandeur()
     {
         return in_array($this->role, ['employe', 'client']);
+    }
+
+    // ---------- AFFICHAGE ----------
+
+    // Prénom + nom
+    public function nomComplet()
+    {
+        return trim($this->prenom . ' ' . $this->name);
+    }
+
+    // Nom du rôle à afficher
+    public function libelleRole()
+    {
+        return match ($this->role) {
+            'admin'  => 'Administrateur',
+            'agent'  => 'Agent',
+            'employe' => 'Employé',
+            'client' => 'Client (citoyen)',
+            default  => $this->role,
+        };
     }
 }

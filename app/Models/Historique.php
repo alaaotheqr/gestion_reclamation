@@ -18,4 +18,10 @@ class Historique extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    // Texte lisible : remplace les codes (en_cours...) par les libellés (En cours...)
+    public function actionLisible()
+    {
+        return strtr($this->action, Reclamation::STATUTS);
+    }
 }

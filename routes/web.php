@@ -1,6 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\ReclamationController as AdminReclamationController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\UtilisateurController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SuiviController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ReclamationController;
 
@@ -16,6 +21,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Notifications internes (cloche du header) - pour tous les rôles
+    Route::post('/notifications/tout-lire', [NotificationController::class, 'toutLire'])->name('notifications.toutLire');
+    Route::post('/notifications/{notification}/lire', [NotificationController::class, 'lire'])->name('notifications.lire');
 });
 /*
 |--------------------------------------------------------------------------
@@ -35,6 +44,10 @@ $routesDemandeur = function () {
     Route::post('reclamations/{reclamation}/commentaires', [ReclamationController::class, 'commenter'])->name('reclamations.commenter'); // Ajouter un commentaire
     Route::get('reclamations/{reclamation}/pieces/{piece}', [ReclamationController::class, 'telecharger'])->whereNumber('piece')->name('reclamations.telecharger');  // Télécharger une pièce jointe
 
+
+    // Partie 4 : suivi des réclamations (statut, historique, réponses)
+    Route::get('/suivi', [SuiviController::class, 'index'])->name('suivi.index');
+    Route::get('/suivi/{reclamation}', [SuiviController::class, 'show'])->name('suivi.show');
 };
 
 // Zone employé : 127.0.0.1:8000/employe/...
@@ -67,6 +80,23 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/test', fn () => 'Bienvenue dans la zone ADMIN')->name('test');
 
         // Personne 4 : gestion des utilisateurs, des services, supervision
+
+        // Gestion des utilisateurs (création, modification, désactivation, rôles)
+        Route::resource('utilisateurs', UtilisateurController::class)
+            ->except(['show', 'destroy'])
+            ->parameters(['utilisateurs' => 'utilisateur']);
+        Route::patch('utilisateurs/{utilisateur}/actif', [UtilisateurController::class, 'basculerActif'])->name('utilisateurs.actif');
+
+        // Gestion des services (CRUD)
+        Route::resource('services', ServiceController::class)
+            ->except(['show'])
+            ->parameters(['services' => 'service']);
+
+        // Supervision des réclamations
+        Route::get('reclamations', [AdminReclamationController::class, 'index'])->name('reclamations.index');
+        Route::get('reclamations/{reclamation}', [AdminReclamationController::class, 'show'])->name('reclamations.show');
+        Route::patch('reclamations/{reclamation}/statut', [AdminReclamationController::class, 'updateStatut'])->name('reclamations.statut');
+        Route::post('reclamations/{reclamation}/reponse', [AdminReclamationController::class, 'repondre'])->name('reclamations.reponse');
         // Personne 5 : statistiques
     });
 
