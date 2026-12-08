@@ -1,0 +1,17 @@
+.container { max-width: 1280px; }
+.actions { display: flex; flex-direction: column; gap: 6px; min-width: 210px; }
+.actions form { display: flex; gap: 6px; margin: 0; }
+.actions select { margin: 0; padding: 5px 8px; font-size: .84rem; }
+.link { padding: 0; border: 0; background: none; color: var(--brand); font: inherit; text-align: left; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.modal {
+  display: none; position: fixed; inset: 0; z-index: 100; padding: 20px;
+  align-items: center; justify-content: center; background: rgba(15, 42, 46, .6);
+}
+.modal > .card { width: 100%; max-width: 700px; max-height: 85vh; overflow-y: auto; margin: 0; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.modal-head h2 { margin: 0; font-size: 1.2rem; }
+.pre { white-space: pre-wrap; }
+.nav form { margin: 0; }
+.nav .logout { padding: 8px 10px; border: 0; background: none; color: #bcd3d2; font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; }
+.nav .logout:hover { color: #fff; }

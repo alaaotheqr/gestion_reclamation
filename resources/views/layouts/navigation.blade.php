@@ -26,6 +26,18 @@
                         </x-nav-link>
                     @endif
 
+                    @if (Auth::user()->role === 'agent')
+                        <x-nav-link :href="route('agent.reclamations.index')" :active="request()->routeIs('agent.reclamations.*')">
+                            Réclamations
+                        </x-nav-link>
+                    @endif
+
+                    @if (Auth::user()->estDemandeur() || Auth::user()->role === 'agent')
+                        <x-nav-link :href="route(Auth::user()->role . '.notifications.index')" :active="request()->routeIs('*.notifications.*')">
+                            Notifications
+                        </x-nav-link>
+                    @endif
+
                     @if (Auth::user()->estAdmin())
                         <x-nav-link :href="route('admin.reclamations.index')" :active="request()->routeIs('admin.reclamations.*')">
                             Réclamations
@@ -105,6 +117,18 @@
 
                 <x-responsive-nav-link :href="route(Auth::user()->role . '.suivi.index')" :active="request()->routeIs('*.suivi.*')">
                     Suivi
+                </x-responsive-nav-link>
+            @endif
+
+            @if (Auth::user()->role === 'agent')
+                <x-responsive-nav-link :href="route('agent.reclamations.index')" :active="request()->routeIs('agent.reclamations.*')">
+                    Réclamations
+                </x-responsive-nav-link>
+            @endif
+
+            @if (Auth::user()->estDemandeur() || Auth::user()->role === 'agent')
+                <x-responsive-nav-link :href="route(Auth::user()->role . '.notifications.index')" :active="request()->routeIs('*.notifications.*')">
+                    Notifications
                 </x-responsive-nav-link>
             @endif
 

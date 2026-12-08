@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Notification;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
+    // ---------- Cloche du header (tous les rôles) ----------
+
     // Clic sur une notification : elle devient "lue" puis on ouvre la réclamation
     public function lire(Notification $notification): RedirectResponse
     {
@@ -25,6 +28,10 @@ class NotificationController extends Controller
             return redirect()->route('admin.reclamations.show', $notification->reclamation_id);
         }
 
+        if ($user->role === 'agent') {
+            return redirect()->route('agent.reclamations.index');
+        }
+
         return back();
     }
 
@@ -34,5 +41,65 @@ class NotificationController extends Controller
         auth()->user()->mesNotifications()->where('est_lue', false)->update(['est_lue' => true]);
 
         return back();
+    }
+
+    // ---------- Page "Mes notifications" (employé, client, agent) ----------
+
+    // Afficher les notifications
+    public function index()
+    {
+        $notifications = Notification::where('user_id', Auth::id())
+            ->orderByDesc('created_at')
+            ->get();
+
+        $nombreNonLues = Notification::where('user_id', Auth::id())
+            ->where('est_lue', false)
+            ->count();
+
+        $role = Auth::user()->role;
+
+        // L'agent a sa propre page, les autres utilisent celle de l'employé
+        $vue = $role === 'agent'
+            ? 'agent.notifications.index'
+            : 'employe.notifications.index';
+
+        return view($vue, compact(
+            'notifications',
+            'nombreNonLues',
+            'role'
+        ));
+    }
+
+    // Marquer une seule notification comme lue
+    public function markAsRead($id)
+    {
+        $notification = Notification::where('user_id', Auth::id())
+            ->findOrFail($id);
+
+        $notification->update([
+            'est_lue' => true
+        ]);
+
+        $role = Auth::user()->role;
+
+        return redirect()
+            ->route($role . '.notifications.index')
+            ->with('success', 'Notification marquée comme lue.');
+    }
+
+    // Marquer toutes les notifications comme lues
+    public function markAllAsRead()
+    {
+        Notification::where('user_id', Auth::id())
+            ->where('est_lue', false)
+            ->update([
+                'est_lue' => true
+            ]);
+
+        $role = Auth::user()->role;
+
+        return redirect()
+            ->route($role . '.notifications.index')
+            ->with('success', 'Toutes vos notifications ont été marquées comme lues.');
     }
 }

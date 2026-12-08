@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ReclamationController as AdminReclamationController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\UtilisateurController;
+use App\Http\Controllers\AgentReclamationController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuiviController;
@@ -14,6 +15,10 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
+    // L'agent est envoyé directement vers sa page de réclamations
+    if (auth()->user()->role === 'agent') {
+        return redirect()->route('agent.reclamations.index');
+    }
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -48,6 +53,11 @@ $routesDemandeur = function () {
     // Partie 4 : suivi des réclamations (statut, historique, réponses)
     Route::get('/suivi', [SuiviController::class, 'index'])->name('suivi.index');
     Route::get('/suivi/{reclamation}', [SuiviController::class, 'show'])->name('suivi.show');
+
+    // Page "Mes notifications"
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/{id}/lue', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::patch('/notifications/tout-lire', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
 };
 
 // Zone employé : 127.0.0.1:8000/employe/...
@@ -69,7 +79,15 @@ Route::middleware(['auth', 'role:agent'])
     ->group(function () {
         Route::get('/test', fn () => 'Bienvenue dans la zone AGENT')->name('test');
 
-        // Personne 3 : ajouter ici les routes du traitement des réclamations
+        // Personne 3 : traitement des réclamations
+        Route::get('/reclamations', [AgentReclamationController::class, 'index'])->name('reclamations.index');
+        Route::patch('/reclamations/{reclamation}/statut', [AgentReclamationController::class, 'updateStatut'])->name('reclamations.updateStatut');
+        Route::post('/reclamations/{reclamation}/commentaires', [AgentReclamationController::class, 'storeCommentaire'])->name('reclamations.storeCommentaire');
+
+        // Notifications de l'agent
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::patch('/notifications/tout-lire', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
+        Route::patch('/notifications/{id}/lue', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     });
 
 // ===== ZONE ADMINISTRATEUR (Personnes 4 et 5) =====
