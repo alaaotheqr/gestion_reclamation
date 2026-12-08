@@ -8,8 +8,6 @@
 <a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Accueil</a>
 @if($user->estDemandeur())
 <a class="{{ request()->routeIs('*.reclamations.*') ? 'active' : '' }}" href="{{ route($user->role.'.reclamations.index') }}">Mes réclamations</a>
-<a class="{{ request()->routeIs('*.suivi.*') ? 'active' : '' }}" href="{{ route($user->role.'.suivi.index') }}">Suivi</a>
-<a class="{{ request()->routeIs('*.notifications.*') ? 'active' : '' }}" href="{{ route($user->role.'.notifications.index') }}">Notifications</a>
 @endif
 @if($user->estAdmin())
 <a class="{{ request()->routeIs('admin.reclamations.*') ? 'active' : '' }}" href="{{ route('admin.reclamations.index') }}">Réclamations</a>

@@ -21,7 +21,7 @@ class NotificationController extends Controller
         $user = auth()->user();
 
         if ($user->estDemandeur()) {
-            return redirect()->route($user->role . '.suivi.show', $notification->reclamation_id);
+            return redirect()->route($user->role.'.suivi.show', $notification->reclamation_id);
         }
 
         if ($user->estAdmin()) {
@@ -48,6 +48,11 @@ class NotificationController extends Controller
     // Afficher les notifications
     public function index()
     {
+        // Employé et client : pas de page notifications, on reste sur RéclaHub
+        if (Auth::user()->estDemandeur()) {
+            return redirect()->route(Auth::user()->role.'.reclamations.index');
+        }
+
         $notifications = Notification::where('user_id', Auth::id())
             ->orderByDesc('created_at')
             ->get();
@@ -77,13 +82,13 @@ class NotificationController extends Controller
             ->findOrFail($id);
 
         $notification->update([
-            'est_lue' => true
+            'est_lue' => true,
         ]);
 
         $role = Auth::user()->role;
 
         return redirect()
-            ->route($role . '.notifications.index')
+            ->route($role.'.notifications.index')
             ->with('success', 'Notification marquée comme lue.');
     }
 
@@ -93,13 +98,13 @@ class NotificationController extends Controller
         Notification::where('user_id', Auth::id())
             ->where('est_lue', false)
             ->update([
-                'est_lue' => true
+                'est_lue' => true,
             ]);
 
         $role = Auth::user()->role;
 
         return redirect()
-            ->route($role . '.notifications.index')
+            ->route($role.'.notifications.index')
             ->with('success', 'Toutes vos notifications ont été marquées comme lues.');
     }
 }

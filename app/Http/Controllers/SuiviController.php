@@ -4,32 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Reclamation;
 
+// Le suivi (statut, historique, réponses) est affiché sur les pages RéclaHub
+// "Mes réclamations" : ces routes restent pour les liens des emails et notifications.
 class SuiviController extends Controller
 {
-    // Liste de MES réclamations avec leur statut
+    // Liste de MES réclamations
     public function index()
     {
-        $reclamations = auth()->user()->reclamations()
-            ->with(['service', 'categorie'])
-            ->latest()
-            ->paginate(10);
-
-        return view('suivi.index', compact('reclamations'));
+        return redirect()->route(auth()->user()->role.'.reclamations.index');
     }
 
-    // Page de suivi d'une réclamation : statut, historique, réponses
+    // Suivi d'une réclamation : on ouvre sa page de détail RéclaHub
     public function show(Reclamation $reclamation)
     {
         // On ne peut suivre que SES réclamations
         abort_unless($reclamation->user_id === auth()->id(), 403);
 
-        $reclamation->load(['service', 'categorie', 'agent']);
-
-        $historiques = $reclamation->historiques()->with('auteur')->orderBy('created_at')->orderBy('id')->get();
-
-        $reponses = $reclamation->commentaires()->where('est_reponse', true)
-            ->with('auteur')->orderBy('created_at')->orderBy('id')->get();
-
-        return view('suivi.show', compact('reclamation', 'historiques', 'reponses'));
+        return redirect()->route(auth()->user()->role.'.reclamations.show', $reclamation);
     }
 }
