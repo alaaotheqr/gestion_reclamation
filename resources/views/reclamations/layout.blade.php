@@ -19,6 +19,7 @@
 <a class="{{ request()->routeIs('agent.notifications.*') ? 'active' : '' }}" href="{{ route('agent.notifications.index') }}">Notifications</a>
 @endif
 <span class="sp"></span>
+<x-cloche-reclahub />
 @if(Route::has('profile.edit'))<a class="{{ request()->routeIs('profile.*') ? 'active' : '' }}" href="{{ route('profile.edit') }}">{{ $user->prenom }} {{ $user->name }} <span class="role">{{ $user->role }}</span></a>@else<span style="color:white">{{ $user->name }}</span>@endif
 <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit">Déconnexion</button></form>
 </nav>

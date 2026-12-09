@@ -18,6 +18,7 @@
         <a class="{{ request()->routeIs('agent.reclamations.*') ? 'active' : '' }}"
            href="{{ route('agent.reclamations.index') }}">Tableau de bord</a>
         <span class="sp"></span>
+        <x-cloche-reclahub />
         <a class="{{ request()->routeIs('agent.notifications.*') ? 'active' : '' }}"
            href="{{ route('agent.notifications.index') }}">
             Notifications
