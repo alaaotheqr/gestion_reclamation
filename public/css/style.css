@@ -1,36 +1,244 @@
+/* ReclaHub - style glassmorphism bleu (remplace l'ancien theme vert petrole) */
+/* =====================================================================
+   ReclaHub - Glassmorphism bleu (override)
+   Charge APRES style.css / agent.css. Ne modifie aucun autre fichier.
+   Pour revenir en arriere : retirer la ligne <link> de glass.css.
+   ===================================================================== */
+:root {
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
+    --brand-soft: rgba(37, 99, 235, 0.12);
+    --accent: #38bdf8;
+    --ink: #0f1f3d;
+    --bg: #dbe7ff;
+    --surface: rgba(255, 255, 255, 0.62);
+    --line: rgba(255, 255, 255, 0.7);
+    --line-strong: rgba(37, 99, 235, 0.22);
+    --text: #1e2f52;
+    --muted: #5a6c8f;
+    --info: #2563eb;
+    --warn: #d97706;
+    --ok: #059669;
+    --bad: #dc2626;
+    --radius: 18px;
+    --shadow: 0 8px 28px rgba(37, 99, 235, 0.12), 0 1px 2px rgba(15, 31, 61, 0.06);
+    --glass-blur: blur(16px) saturate(160%);
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+html[data-theme="dark"] {
+    --brand: #3b82f6;
+    --brand-dark: #2563eb;
+    --brand-soft: rgba(59, 130, 246, 0.18);
+    --ink: #eaf1ff;
+    --bg: #0b1226;
+    --surface: rgba(20, 32, 64, 0.62);
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #d6e2ff;
+    --muted: #93a6cc;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Fond ---------- */
+body {
+    background:
+        radial-gradient(900px 500px at 8% 0%, rgba(96, 165, 250, 0.55), transparent 60%),
+        radial-gradient(800px 500px at 100% 100%, rgba(56, 189, 248, 0.55), transparent 60%),
+        linear-gradient(160deg, #e8f0ff 0%, #d4e2ff 55%, #cfeeff 100%);
+    background-attachment: fixed;
+}
+html[data-theme="dark"] body {
+    background:
+        radial-gradient(900px 500px at 8% 0%, rgba(37, 99, 235, 0.35), transparent 60%),
+        radial-gradient(800px 500px at 100% 100%, rgba(14, 116, 144, 0.35), transparent 60%),
+        linear-gradient(160deg, #0b1226, #0f1b3a);
+    background-attachment: fixed;
+}
+h1, h2, h3 { color: var(--ink); }
+a { color: var(--brand); }
+:focus-visible { outline-color: rgba(37, 99, 235, 0.4); }
+::selection { background: rgba(56, 189, 248, 0.45); color: var(--ink); }
+
+/* ---------- Barre de navigation ---------- */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08);
+}
+html[data-theme="dark"] .nav { background: rgba(14, 24, 50, 0.6); }
+.nav a, .nav button { color: var(--text); border-radius: 12px; font-weight: 600; }
+.nav a:hover, .nav button:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
+html[data-theme="dark"] .nav a:hover,
+html[data-theme="dark"] .nav button:hover { background: rgba(255, 255, 255, 0.08); }
+.nav a.active { color: var(--brand); background: rgba(37, 99, 235, 0.14); box-shadow: inset 0 -2px 0 var(--brand); }
+.nav .brand { color: var(--ink); font-weight: 800; background: none; box-shadow: none; }
+.nav .brand::before {
+    content: "R";
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    color: #fff;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+}
+.nav .role {
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    color: #fff;
+}
+.badge-n { background: #dc2626; color: #fff; }
+.nav form { margin: 0; }
+
+/* ---------- Cartes / tableaux (verre) ---------- */
+.card, .tablewrap, .kpi, .center {
+    background: var(--surface);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.center { border-top: 1px solid var(--line); }
+table { background: transparent; }
+th { background: rgba(37, 99, 235, 0.08); color: var(--muted); border-bottom: 1px solid var(--line-strong); }
+td { border-bottom: 1px solid rgba(37, 99, 235, 0.10); }
+tr:hover td { background: rgba(255, 255, 255, 0.45); }
+html[data-theme="dark"] tr:hover td { background: rgba(255, 255, 255, 0.05); }
+
+/* ---------- Indicateurs ---------- */
+.kpi { border-top: 5px solid var(--brand); }
+.kpi b { color: var(--brand); }
+.kpis .kpi:nth-child(1) { border-top-color: var(--info); }
+.kpis .kpi:nth-child(2) { border-top-color: var(--warn); }
+.kpis .kpi:nth-child(2) b { color: var(--warn); }
+.kpis .kpi:nth-child(3) { border-top-color: var(--brand); }
+.kpis .kpi:nth-child(4) { border-top-color: var(--ok); }
+.kpis .kpi:nth-child(4) b { color: var(--ok); }
+.kpis.plain .kpi { border-top-color: var(--brand); }
+
+/* ---------- Formulaires ---------- */
+input, select, textarea {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    border-radius: 12px;
+    color: var(--text);
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { background: rgba(255, 255, 255, 0.06); }
+input:focus, select:focus, textarea:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+}
+input[type="file"] { background: rgba(255, 255, 255, 0.45); border: 1.5px dashed var(--line-strong); }
+input[disabled] { background: rgba(255, 255, 255, 0.35); }
+
+/* ---------- Boutons ---------- */
+.btn {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb 60%, #3b82f6);
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.30);
+    transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
+}
+.btn:hover { background: linear-gradient(135deg, #1d4ed8, #2563eb 60%, #3b82f6); filter: brightness(1.08); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.38); }
+.btn.red { background: linear-gradient(135deg, #b91c1c, #dc2626); box-shadow: 0 8px 18px rgba(220, 38, 38, 0.28); }
+.btn.red:hover { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+.btn.grey { background: rgba(255, 255, 255, 0.7); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.btn.grey:hover { background: rgba(255, 255, 255, 0.95); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12); }
+html[data-theme="dark"] .btn.grey { background: rgba(255, 255, 255, 0.08); }
+.btn.sm { border-radius: 10px; }
+
+/* ---------- Alertes ---------- */
+.alert {
+    background: rgba(5, 150, 105, 0.12);
+    border: 1px solid rgba(5, 150, 105, 0.35);
+    border-left: 1px solid rgba(5, 150, 105, 0.35);
+    border-radius: 14px;
+    color: #047857;
+    font-weight: 600;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+.alert.err { background: rgba(220, 38, 38, 0.10); border-color: rgba(220, 38, 38, 0.35); color: #b91c1c; }
+
+/* ---------- Pastilles statut / priorite ---------- */
+.b { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; }
+.b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.b-nouvelle { background: rgba(217, 119, 6, 0.14); color: #b45309; border-color: rgba(217, 119, 6, 0.30); }
+.b-en_cours { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.30); }
+.b-resolue  { background: rgba(5, 150, 105, 0.14); color: #047857; border-color: rgba(5, 150, 105, 0.30); }
+.b-rejetee  { background: rgba(220, 38, 38, 0.12); color: #b91c1c; border-color: rgba(220, 38, 38, 0.30); }
+.p-basse    { background: rgba(100, 116, 139, 0.16); color: #475569; border-color: rgba(100, 116, 139, 0.30); }
+.p-moyenne  { background: rgba(14, 165, 233, 0.14); color: #0369a1; border-color: rgba(14, 165, 233, 0.30); }
+.p-haute    { background: rgba(217, 119, 6, 0.14); color: #b45309; border-color: rgba(217, 119, 6, 0.30); }
+.p-urgente  { background: rgba(220, 38, 38, 0.14); color: #b91c1c; border-color: rgba(220, 38, 38, 0.32); }
+
+/* ---------- Suivi / commentaires / notifications ---------- */
+.timeline li { border-left: 2px solid var(--brand); }
+.timeline li::before { background: #fff; border: 2px solid var(--brand); box-shadow: none; }
+.timeline li:last-child::before { background: var(--brand); box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.18); }
+.comment {
+    background: rgba(255, 255, 255, 0.6);
+    border-left: 3px solid var(--brand);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+.notif { border-bottom-color: rgba(37, 99, 235, 0.12); }
+.notif.unread::before { background: var(--brand); }
+
+/* ---------- Cloche ---------- */
+.nav .cloche summary {
+    width: 42px; height: 42px; justify-content: center; padding: 0;
+    color: var(--ink); background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.10);
+}
+.nav .cloche summary:hover, .nav .cloche[open] summary { color: var(--brand); background: #fff; }
+.cloche-badge { top: -6px; right: -6px; background: #dc2626; box-shadow: 0 0 0 2px #fff; }
+.cloche-panel {
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.22);
+}
+html[data-theme="dark"] .cloche-panel { background: rgba(16, 27, 56, 0.9); }
+.cloche-head { border-bottom: 1px solid rgba(37, 99, 235, 0.12); }
+.nav .cloche-panel .cloche-item { color: var(--muted); border-bottom: 1px solid rgba(37, 99, 235, 0.08); }
+.nav .cloche-panel .cloche-item:hover { background: rgba(37, 99, 235, 0.08); color: var(--ink); }
+.nav .cloche-panel .cloche-item.unread { background: rgba(37, 99, 235, 0.10); color: var(--ink); }
+.nav .cloche-panel button { color: var(--brand); }
+
+/* ---------- Page d'accueil / connexion ---------- */
+.lp-auth { background: var(--surface); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-left: 1px solid var(--line); }
+.lp-tabs { background: rgba(37, 99, 235, 0.10); border-radius: 14px; }
+.lp-tabs a[aria-selected="true"] { background: #fff; color: var(--brand); }
+
+/* ---------- Pied de page + bouton theme ---------- */
+.foot { color: var(--muted); }
+.theme-toggle {
+    width: 40px; height: 40px; margin-left: 6px; padding: 0 !important;
+    border: 1px solid var(--line) !important; border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.7) !important; cursor: pointer; font-size: 1rem;
+}
+html[data-theme="dark"] .theme-toggle { background: rgba(255, 255, 255, 0.08) !important; }
+
+
+/* ---------- Structure / composants de base ---------- */
 /* =====================================================================
    RéclaHub - feuille de style unique de l'application (public/css/style.css)
    Elle s'applique a TOUTES les pages (inclus via includes/header.php).
    Pour changer l'identite visuelle, modifiez uniquement le bloc :root.
    ===================================================================== */
 
-:root {
-    /* Couleurs de marque */
-    --brand: #0b6e6e; /* vert petrole : boutons, liens */
-    --brand-dark: #084f52;
-    --brand-soft: #e1f1f0;
-    --accent: #f2a541; /* ambre : repere, notifications */
-    --ink: #0f2a2e; /* texte fort et barre de navigation */
-
-    /* Surfaces et texte */
-    --bg: #f5f2eb; /* fond papier chaud */
-    --surface: #ffffff;
-    --line: #e4ded1;
-    --line-strong: #cfc7b6;
-    --text: #1d2b2e;
-    --muted: #65767a;
-
-    /* Couleurs de statut */
-    --info: #3b6fd4;
-    --warn: #d98a0b;
-    --ok: #2e8b57;
-    --bad: #c9453b;
-
-    --radius: 12px;
-    --shadow:
-        0 1px 2px rgba(15, 42, 46, 0.06), 0 6px 18px rgba(15, 42, 46, 0.06);
-    --font: "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
-}
 
 /* ---------- Base ---------- */
 * {

@@ -30,4 +30,5 @@
 @if($errors->any())<div class="alert err">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
 @yield('content')
 </main><footer class="foot">RéclaHub — Gestion des réclamations</footer>
+<script src="{{ asset('js/glass.js') }}"></script>
 </body></html>
