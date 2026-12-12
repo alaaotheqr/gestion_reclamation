@@ -43,6 +43,11 @@
            href="{{ route('agent.reclamations.index') }}">
             Réclamations
         </a>
+
+        <a class="{{ request()->routeIs('agent.notifications.*') ? 'active' : '' }}"
+           href="{{ route('agent.notifications.index') }}">
+            Notifications
+        </a>
     @endif
 
     <span class="sp"></span>
