@@ -14,9 +14,10 @@
 </head>
 <body>
     <nav class="nav">
-        <a class="brand" href="{{ route('agent.reclamations.index') }}">ReclaPro</a>
+        <a class="brand" href="{{ route('dashboard') }}">ReclaPro</a>
+        <a href="{{ route('dashboard') }}">Tableau de bord</a>
         <a class="{{ request()->routeIs('agent.reclamations.*') ? 'active' : '' }}"
-           href="{{ route('agent.reclamations.index') }}">Tableau de bord</a>
+           href="{{ route('agent.reclamations.index') }}">Réclamations</a>
         <span class="sp"></span>
         <x-cloche-reclahub />
         <a class="{{ request()->routeIs('agent.notifications.*') ? 'active' : '' }}"

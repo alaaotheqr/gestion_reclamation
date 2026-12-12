@@ -20,5 +20,15 @@
             <a class="btn grey" href="{{ route('admin.services.index') }}">Gérer les services</a>
         </div>
     @endif
+    @if($user->estAgent())
+        <div class="actions"><a class="btn" href="{{ route('agent.reclamations.index') }}">Traiter mes réclamations</a></div>
+    @endif
 </div>
+
+{{-- Tableau de bord du rôle : dashboard/demandeur, dashboard/agent ou dashboard/admin --}}
+@include($partie)
+
+{{-- On donne les chiffres au JavaScript, puis on charge Chart.js (via Vite) --}}
+<script>window.graphiques = @json($graphiques);</script>
+@vite('resources/js/dashboard.js')
 @endsection
