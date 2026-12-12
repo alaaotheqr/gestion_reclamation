@@ -76,9 +76,10 @@ class DashboardController extends Controller
             ->count();
 
         // À traiter : triées par priorité (haute, moyenne, basse), puis de la plus ancienne à la plus récente
+        // (les réclamations qui viennent d'être attribuées par l'admin sont « nouvelle »)
         $ordre = array_keys(self::PRIORITES); // position 0 = haute, 1 = moyenne, 2 = basse
         $aTraiter = $mesReclamations->clone()
-            ->where('statut', 'en_cours')
+            ->whereIn('statut', ['nouvelle', 'en_cours'])
             ->with(['auteur', 'categorie'])
             ->oldest()
             ->get()
