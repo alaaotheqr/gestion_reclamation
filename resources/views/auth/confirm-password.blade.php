@@ -1,27 +1,13 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
-    </div>
-
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
-
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+@extends('layouts.reclahub-guest')
+@section('title','Confirmer le mot de passe')
+@section('content')
+<div class="card center">
+<h1>Confirmez votre mot de passe</h1>
+<p class="muted">Cette partie de l'application est protégée. Saisissez votre mot de passe pour continuer.</p>
+<form class="form" method="POST" action="{{ route('password.confirm') }}">@csrf
+@if($errors->any())<div class="alert err">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
+<label>Mot de passe <span class="required">*</span><input type="password" name="password" required autofocus autocomplete="current-password"></label>
+<div class="actions"><button class="btn">Confirmer</button></div>
+</form>
+</div>
+@endsection

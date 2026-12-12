@@ -72,41 +72,6 @@ body {
     box-shadow: var(--shadow);
 }
 
-/* ---------- Logo RéclaHub ---------- */
-
-.logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-
-    color: var(--surface);
-    text-decoration: none;
-}
-
-/* Icône R du logo */
-
-.logo::before {
-    content: "R";
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 36px;
-    height: 36px;
-
-    border-radius: 9px;
-    background-color: var(--accent);
-    color: var(--ink);
-
-    font-size: 23px;
-    font-weight: 800;
-}
-
 .navbar nav {
     display: flex;
     align-items: center;
@@ -355,10 +320,6 @@ footer a:hover {
 
     .navbar nav {
         justify-content: center;
-    }
-
-    .logo {
-        font-size: 20px;
     }
 
     .hero {

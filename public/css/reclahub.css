@@ -77,18 +77,6 @@ html[data-theme="dark"] .nav a:hover,
 html[data-theme="dark"] .nav button:hover { background: rgba(255, 255, 255, 0.08); }
 .nav a.active { color: var(--brand); background: rgba(37, 99, 235, 0.14); box-shadow: inset 0 -2px 0 var(--brand); }
 .nav .brand { color: var(--ink); font-weight: 800; background: none; box-shadow: none; }
-.nav .brand::before {
-    content: "R";
-    display: inline-grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 11px;
-    color: #fff;
-    font-size: 1rem;
-    background: linear-gradient(135deg, #1d4ed8, #38bdf8);
-    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
-}
 .nav .role {
     background: linear-gradient(135deg, #2563eb, #38bdf8);
     color: #fff;
@@ -234,7 +222,7 @@ html[data-theme="dark"] .theme-toggle { background: rgba(255, 255, 255, 0.08) !i
 
 /* ---------- Structure / composants de base ---------- */
 /* =====================================================================
-   ReclaPro - feuille de style unique de l'application
+   ReclaHub - feuille de style unique de l'application
    Elle s'applique a TOUTES les pages (inclus via includes/header.php).
    Pour changer l'identite visuelle, modifiez uniquement le bloc :root.
    ===================================================================== */
@@ -273,11 +261,6 @@ p { margin: 0 0 12px; }
   display: inline-flex; align-items: center; gap: 10px;
   color: #fff; font-weight: 800; font-size: 1.12rem; letter-spacing: -.01em;
   margin-right: 14px; padding-left: 0; background: none;
-}
-.nav .brand::before {
-  content: "R"; display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; border-radius: 9px;
-  background: var(--accent); color: var(--ink); font-weight: 800;
 }
 .nav .sp { flex: 1; }
 .nav .role {

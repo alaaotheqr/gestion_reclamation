@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 
-@section('title', 'Notifications - ReclaPro')
+@section('title', 'Notifications')
 
 @section('content')
 

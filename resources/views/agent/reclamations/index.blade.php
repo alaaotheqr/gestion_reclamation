@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 
-@section('title', 'Tableau de bord - ReclaPro')
+@section('title', 'Réclamations')
 
 @section('content')
 
