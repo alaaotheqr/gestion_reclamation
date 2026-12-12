@@ -18,10 +18,17 @@ class DatabaseSeeder extends Seeder
         $rh   = DB::table('services')->insertGetId(['nom' => 'Ressources humaines', 'description' => 'Salaires, congés et documents', 'created_at' => $now, 'updated_at' => $now]);
         $logi = DB::table('services')->insertGetId(['nom' => 'Logistique', 'description' => 'Matériel et équipements', 'created_at' => $now, 'updated_at' => $now]);
 
-        // ---------- CATÉGORIES (les 4 du cahier des charges) ----------
+        // ---------- CATÉGORIES ----------
+        // nom => public cible (employe, client ou tous)
+        $categories = [
+            'Administrative' => 'employe',
+            'Équipement'     => 'employe',
+            'Technique'      => 'tous',
+            'Service'        => 'client',
+        ];
         $cat = [];
-        foreach (['Administrative', 'Technique', 'Service', 'Équipement'] as $nom) {
-            $cat[$nom] = DB::table('categories')->insertGetId(['nom' => $nom, 'created_at' => $now, 'updated_at' => $now]);
+        foreach ($categories as $nom => $public) {
+            $cat[$nom] = DB::table('categories')->insertGetId(['nom' => $nom, 'public_cible' => $public, 'created_at' => $now, 'updated_at' => $now]);
         }
 
         // ---------- UTILISATEURS ----------
@@ -50,33 +57,40 @@ class DatabaseSeeder extends Seeder
             $nouvelUser('Ouazzani', 'Hamza', 'hamza@test.com', 'client'),
         ];
 
-// Les personnes qui peuvent déposer une réclamation : employés + clients
-$demandeurs = array_merge($employes, $clients);
+        // Les personnes qui peuvent déposer une réclamation : employés + clients
+        $demandeurs = array_merge($employes, $clients);
 
         // ---------- RÉCLAMATIONS ----------
-        // [titre, description, catégorie, service]
+        // [titre, description, catégorie, type, service]
         $exemples = [
-            ['Erreur sur mon salaire', 'Mon salaire de ce mois est incomplet.', 'Administrative', $rh],
-            ['Demande d\'attestation de travail', 'J\'ai besoin d\'une attestation pour ma banque.', 'Administrative', $rh],
-            ['Problème de congés', 'Mes jours de congé ne sont pas à jour.', 'Administrative', $rh],
-            ['Ordinateur en panne', 'Mon ordinateur ne s\'allume plus.', 'Technique', $info],
-            ['Pas de connexion internet', 'Le Wi-Fi ne marche pas au 2e étage.', 'Technique', $info],
-            ['Logiciel bloqué', 'Le logiciel de comptabilité se ferme tout seul.', 'Technique', $info],
-            ['Retard de traitement', 'Ma demande n\'a toujours pas été traitée.', 'Service', $rh],
-            ['Erreur de prestation', 'La livraison reçue ne correspond pas à la commande.', 'Service', $logi],
-            ['Imprimante défectueuse', 'L\'imprimante du bureau fait des traces.', 'Équipement', $logi],
-            ['Chaise de bureau manquante', 'Je n\'ai pas de chaise depuis mon arrivée.', 'Équipement', $logi],
+            ['Erreur sur mon salaire', 'Mon salaire de ce mois est incomplet.', 'Administrative', 'Erreur de salaire', $rh],
+            ['Problème de congés', 'Mes jours de congé ne sont pas à jour.', 'Administrative', 'Problème de congés', $rh],
+            ['Demande d\'attestation de travail', 'J\'ai besoin d\'une attestation pour ma banque.', 'Administrative', 'Document administratif', $rh],
+            ['Ordinateur en panne', 'Mon ordinateur ne s\'allume plus.', 'Technique', 'Panne d\'ordinateur', $info],
+            ['Pas de connexion internet', 'La connexion internet ne marche pas.', 'Technique', 'Problème réseau', $info],
+            ['Logiciel bloqué', 'Le logiciel se ferme tout seul.', 'Technique', 'Problème logiciel', $info],
+            ['Accueil insatisfaisant', 'Je n\'ai pas obtenu de réponse du service client.', 'Service', 'Problème de service client', $logi],
+            ['Demande en retard', 'Ma demande n\'a toujours pas été traitée.', 'Service', 'Retard de traitement', $rh],
+            ['Commande non conforme', 'La prestation reçue ne correspond pas à ma demande.', 'Service', 'Erreur de prestation', $logi],
+            ['Imprimante défectueuse', 'L\'imprimante du bureau fait des traces.', 'Équipement', 'Matériel défectueux', $logi],
+            ['Chaise de bureau manquante', 'Je n\'ai pas de chaise depuis mon arrivée.', 'Équipement', 'Équipement manquant', $logi],
+            ['Climatiseur à entretenir', 'Le climatiseur du bureau a besoin d\'un entretien.', 'Équipement', 'Maintenance nécessaire', $logi],
         ];
 
-        foreach ($exemples as [$titre, $description, $categorie, $service]) {
+        foreach ($exemples as [$titre, $description, $categorie, $type, $service]) {
             $statut   = collect(['nouvelle', 'en_cours', 'resolue', 'rejetee'])->random(); // au hasard
             $priorite = collect(['basse', 'moyenne', 'haute'])->random();                  // au hasard
-            $employe  = collect($demandeurs)->random();                                       // au hasard
+            // le demandeur doit avoir le droit d'utiliser la catégorie
+            $employe  = collect(match ($categories[$categorie]) {
+                'employe' => $employes,
+                'client'  => $clients,
+                default   => $demandeurs,
+            })->random();
             $agent    = $statut === 'nouvelle' ? null : $agents[$service];                  // pas d'agent si nouvelle
             $date     = now()->subDays(rand(1, 30));                                        // date dans le dernier mois
 
             $id = DB::table('reclamations')->insertGetId([
-                'titre' => $titre, 'description' => $description,
+                'titre' => $titre, 'type' => $type, 'description' => $description,
                 'priorite' => $priorite, 'statut' => $statut,
                 'user_id' => $employe, 'agent_id' => $agent,
                 'service_id' => $agent ? $service : null,

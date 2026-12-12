@@ -193,7 +193,7 @@
                 <div class="row">
                     <div class="comment"><strong>Auteur :</strong><p>{{ $reclamation->auteur->prenom ?? '' }} {{ $reclamation->auteur->name ?? 'Non renseigné' }}</p></div>
                     <div class="comment"><strong>Agent responsable :</strong><p>{{ $reclamation->agent->prenom ?? '' }} {{ $reclamation->agent->name ?? 'Non attribué' }}</p></div>
-                    <div class="comment"><strong>Catégorie :</strong><p>{{ $reclamation->categorie->nom ?? 'Non définie' }}</p></div>
+                    <div class="comment"><strong>Catégorie :</strong><p>{{ $reclamation->categorie->nom ?? 'Non définie' }} — {{ $reclamation->type ?? 'Type non précisé' }}</p></div></p>
                     <div class="comment"><strong>Service :</strong><p>{{ $reclamation->service->nom ?? 'Non défini' }}</p></div>
                     <div class="comment"><strong>Priorité :</strong><p><span class="b p-{{ $reclamation->priorite }}">{{ $priorites[$reclamation->priorite] ?? $reclamation->priorite }}</span></p></div>
                     <div class="comment"><strong>Statut :</strong><p><span class="b b-{{ $reclamation->statut }}">{{ $statuts[$reclamation->statut] ?? $reclamation->statut }}</span></p></div>

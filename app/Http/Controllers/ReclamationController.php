@@ -1,11 +1,13 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\Categorie;
 use App\Models\Reclamation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ReclamationController extends Controller
 {
@@ -18,7 +20,10 @@ class ReclamationController extends Controller
         $this->owner($reclamation);
         abort_unless($reclamation->statut === 'nouvelle' && !$reclamation->agent_id, 403);
     }
-    private function categories() { return DB::table('categories')->orderBy('nom')->get(); }
+    private function categories()
+    {
+        return Categorie::accessibleA(auth()->user()->role)->orderBy('nom')->get();
+    }
     public function index(Request $request)
     {
         $q = Reclamation::query()->where('reclamations.user_id', auth()->id())
@@ -43,7 +48,27 @@ class ReclamationController extends Controller
     public function create() { return view('reclamations.create', ['categories'=>$this->categories()]); }
     private function validated(Request $request): array
     {
-        return $request->validate(['titre'=>'required|string|max:255','description'=>'required|string|max:1000','categorie_id'=>'required|integer|exists:categories,id','priorite'=>'required|in:basse,moyenne,haute','piece_jointe'=>'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240']);
+        // Seuls les types des catégories autorisées pour ce rôle sont acceptés
+        $categories = $this->categories();
+        $types = $categories->flatMap(fn ($c) => Categorie::TYPES[$c->nom] ?? [])->all();
+
+        $data = $request->validate([
+            'titre'        => 'required|string|max:255',
+            'description'  => 'required|string|max:1000',
+            'type'         => ['required', 'string', Rule::in($types)],
+            'priorite'     => 'required|in:basse,moyenne,haute',
+            'piece_jointe' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240',
+        ], [
+            'type.required' => 'Veuillez choisir un type de réclamation.',
+            'type.in'       => "Ce type de réclamation n'est pas disponible pour votre compte.",
+        ]);
+
+        // La catégorie est déduite du type : l'utilisateur ne peut pas les mélanger
+        $data['categorie_id'] = $categories
+            ->first(fn ($c) => in_array($data['type'], Categorie::TYPES[$c->nom] ?? [], true))
+            ->id;
+
+        return $data;
     }
     private function history($id, string $action): void
     {
@@ -64,7 +89,7 @@ class ReclamationController extends Controller
                 $r = $existing ? Reclamation::query()->lockForUpdate()->findOrFail($existing->id) : new Reclamation();
                 if ($existing) $this->editable($r);
                 else { $r->user_id=auth()->id(); $r->statut='nouvelle'; }
-                foreach (['titre','description','categorie_id','priorite'] as $key) $r->$key=$data[$key];
+                foreach (['titre','type','description','categorie_id','priorite'] as $key) $r->$key=$data[$key];
                 $r->save();
                 if ($file) DB::table('pieces_jointes')->insert(['reclamation_id'=>$r->id,'nom_fichier'=>Str::limit(basename(str_replace('\\','/',$file->getClientOriginalName())),255,''),'chemin'=>$path,'type'=>pathinfo($path,PATHINFO_EXTENSION),'created_at'=>now(),'updated_at'=>now()]);
                 $this->history($r->id,$existing?'Réclamation modifiée':'Réclamation soumise');

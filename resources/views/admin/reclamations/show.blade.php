@@ -19,7 +19,7 @@
             <p class="description">{{ $reclamation->description }}</p>
             <div class="row">
                 <p><span class="muted">Demandeur</span><br>{{ $reclamation->auteur?->nomComplet() }} ({{ $reclamation->auteur?->email }})</p>
-                <p><span class="muted">Catégorie</span><br>{{ $reclamation->categorie?->nom ?? '—' }}</p>
+                <p><span class="muted">Catégorie</span><br>{{ $reclamation->categorie?->nom ?? '—' }} — {{ $reclamation->type ?? 'Type non précisé' }}</p>
             </div>
             <div class="row">
                 <p><span class="muted">Service</span><br>{{ $reclamation->service?->nom ?? '—' }}</p>
