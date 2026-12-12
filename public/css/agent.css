@@ -1,4 +1,3 @@
-.container { max-width: 1280px; }
 .actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -49,6 +48,3 @@
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .modal-head h2 { margin: 0; font-size: 1.2rem; }
 .pre { white-space: pre-wrap; }
-.nav form { margin: 0; }
-.nav .logout { padding: 8px 10px; border: 0; background: none; color: #bcd3d2; font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; }
-.nav .logout:hover { color: #fff; }

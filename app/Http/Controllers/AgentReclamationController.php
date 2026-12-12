@@ -30,6 +30,52 @@ class AgentReclamationController extends Controller
         return view('agent.reclamations.index', compact('reclamations'));
     }
 
+    // Page d'accueil de l'agent (affichée sur /dashboard)
+    public function accueil()
+    {
+        $user = Auth::user();
+
+        $reclamations = $user->reclamationsTraitees()
+            ->with(['auteur', 'categorie'])
+            ->get();
+
+        // Réclamations à traiter : les plus prioritaires d'abord, puis les plus anciennes
+        $ordrePriorite = ['urgente' => 0, 'haute' => 1, 'moyenne' => 2, 'basse' => 3];
+
+        $aTraiter = $reclamations
+            ->whereIn('statut', ['nouvelle', 'en_cours'])
+            ->sort(function ($a, $b) use ($ordrePriorite) {
+                return [$ordrePriorite[$a->priorite] ?? 9, $a->created_at->timestamp]
+                    <=> [$ordrePriorite[$b->priorite] ?? 9, $b->created_at->timestamp];
+            })
+            ->values();
+
+        $prioritaires = $aTraiter->whereIn('priorite', ['haute', 'urgente'])->count();
+
+        $total = $reclamations->count();
+        $tauxResolution = $total > 0
+            ? round($reclamations->where('statut', 'resolue')->count() / $total * 100)
+            : 0;
+
+        $nombreNonLues = Notification::where('user_id', $user->id)
+            ->where('est_lue', false)
+            ->count();
+
+        $notifications = Notification::where('user_id', $user->id)
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return view('agent.accueil', compact(
+            'reclamations',
+            'aTraiter',
+            'prioritaires',
+            'tauxResolution',
+            'nombreNonLues',
+            'notifications'
+        ));
+    }
+
     // Modifier le statut d'une réclamation
     public function updateStatut(Request $request, int $reclamation)
     {
