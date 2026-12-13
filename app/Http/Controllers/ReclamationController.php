@@ -93,6 +93,7 @@ class ReclamationController extends Controller
                 $r->save();
                 if ($file) DB::table('pieces_jointes')->insert(['reclamation_id'=>$r->id,'nom_fichier'=>Str::limit(basename(str_replace('\\','/',$file->getClientOriginalName())),255,''),'chemin'=>$path,'type'=>pathinfo($path,PATHINFO_EXTENSION),'created_at'=>now(),'updated_at'=>now()]);
                 $this->history($r->id,$existing?'Réclamation modifiée':'Réclamation soumise');
+                if (!$existing) $r->notifierAdmins(auth()->user()); // l'admin reçoit la réclamation (cloche)
                 return $r;
             });
         } catch (\Throwable $e) { if ($path) Storage::disk('local')->delete($path); throw $e; }

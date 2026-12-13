@@ -164,6 +164,11 @@ Route::middleware(['auth', 'role:admin'])
             [AdminReclamationController::class, 'updateStatut']
         )->name('reclamations.statut');
 
+        Route::patch(
+            'reclamations/{reclamation}/attribuer',
+            [AdminReclamationController::class, 'attribuer']
+        )->name('reclamations.attribuer');
+
         Route::post(
             'reclamations/{reclamation}/reponse',
             [AdminReclamationController::class, 'repondre']

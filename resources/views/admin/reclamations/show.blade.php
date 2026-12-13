@@ -49,6 +49,60 @@
     </div>
 
     <div>
+        <!-- Attribuer à un agent du service concerné -->
+        <section class="card">
+            <h3>Envoyer à un agent</h3>
+            @if ($reclamation->agent)
+                <p class="muted">Actuellement : {{ $reclamation->agent->nomComplet() }} ({{ $reclamation->service?->nom }})</p>
+            @elseif ($serviceSuggere)
+                <p class="muted">Service conseillé selon le type : {{ $serviceSuggere->nom }}</p>
+            @endif
+
+            @if (in_array($reclamation->statut, ['nouvelle', 'en_cours'], true))
+                <form method="POST" action="{{ route('admin.reclamations.attribuer', $reclamation) }}">
+                    @csrf
+                    @method('PATCH')
+                    @php($serviceChoisi = old('service_id', $serviceSuggere?->id))
+                    <select name="service_id" id="attrib-service" aria-label="Service" required>
+                        <option value="">Choisir un service</option>
+                        @foreach ($services as $service)
+                            <option value="{{ $service->id }}" @selected((string) $serviceChoisi === (string) $service->id)>{{ $service->nom }}</option>
+                        @endforeach
+                    </select>
+                    <select name="agent_id" id="attrib-agent" aria-label="Agent" required>
+                        <option value="">Choisir un agent</option>
+                        @foreach ($services as $service)
+                            @foreach ($service->agents as $agent)
+                                <option value="{{ $agent->id }}" data-service="{{ $service->id }}"
+                                        @selected((string) old('agent_id', $reclamation->agent_id) === (string) $agent->id)>{{ $agent->nomComplet() }}</option>
+                            @endforeach
+                        @endforeach
+                    </select>
+                    <button class="btn">{{ $reclamation->agent ? 'Réattribuer' : 'Envoyer à l\'agent' }}</button>
+                </form>
+                <script>
+                    // N'affiche que les agents du service choisi
+                    (function () {
+                        var service = document.getElementById('attrib-service');
+                        var agent = document.getElementById('attrib-agent');
+                        function filtrer() {
+                            Array.prototype.forEach.call(agent.options, function (o) {
+                                if (!o.value) { return; }
+                                var visible = o.getAttribute('data-service') === service.value;
+                                o.hidden = !visible;
+                                o.disabled = !visible;
+                                if (!visible && o.selected) { agent.value = ''; }
+                            });
+                        }
+                        service.addEventListener('change', filtrer);
+                        filtrer();
+                    })();
+                </script>
+            @else
+                <p class="muted">Réclamation clôturée : plus d'attribution possible.</p>
+            @endif
+        </section>
+
         <!-- Changer le statut -->
         <section class="card">
             <h3>Changer le statut</h3>
